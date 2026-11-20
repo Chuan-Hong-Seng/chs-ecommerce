@@ -1,104 +1,188 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
+import {
+  Building2,
+  ChevronDown,
+  Heart,
+  Menu,
+  Search,
+  ShoppingCart,
+  Truck,
+  User,
+} from "lucide-react";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/categories", label: "Categories" },
-  { href: "/contact", label: "Contact" },
+const categories = [
+  "Rice & Grains",
+  "Oil & Sauces",
+  "Dried Goods",
+  "Beverages",
+  "Snacks",
+  "Household",
 ];
 
+const brands = ["Brand A", "Brand B", "Brand C", "Brand D"];
+
+function slug(text: string) {
+  return text.toLowerCase().replace(/&/g, "and").replace(/\s+/g, "-");
+}
+
+function Dropdown({
+  label,
+  items,
+  basePath,
+  variant,
+}: {
+  label: string;
+  items: string[];
+  basePath: string;
+  variant: "primary" | "plain";
+}) {
+  const summaryClass =
+    variant === "primary"
+      ? "flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 font-semibold text-white hover:bg-brand-dark"
+      : "flex items-center gap-1.5 px-2 py-2.5 font-medium hover:text-brand";
+
+  return (
+    <details className="group relative">
+      <summary
+        className={`${summaryClass} cursor-pointer list-none whitespace-nowrap [&::-webkit-details-marker]:hidden`}
+      >
+        {variant === "primary" && <Menu className="h-5 w-5" />}
+        {label}
+        <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+      </summary>
+      <ul className="absolute left-0 top-full z-50 mt-2 w-56 rounded-lg border border-cream-border bg-white py-2 shadow-lg">
+        {items.map((item) => (
+          <li key={item}>
+            <Link
+              href={`${basePath}/${slug(item)}`}
+              className="block px-4 py-2 text-sm hover:bg-cream"
+            >
+              {item}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 export function Header() {
-  const [open, setOpen] = useState(false);
   const cartCount = 0;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-        <Link href="/" className="text-xl font-bold tracking-tight">
-          CHS<span className="text-blue-600">Shop</span>
-        </Link>
-
-        <nav className="hidden gap-8 md:flex">
-          {navLinks.map((link) => (
+    <header className="border-b border-gray-200 bg-white">
+      {/* Top bar */}
+      <div className="bg-topbar text-sm text-white/90">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-4 px-4">
+          <p className="flex items-center gap-2 truncate">
+            <Truck className="h-4 w-4 shrink-0" />
+            <span className="truncate">
+              Free next-day delivery above S$60 · Order by 3 pm
+            </span>
+          </p>
+          <nav className="hidden items-center gap-6 md:flex">
             <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-gray-700 hover:text-blue-600"
+              href="/business"
+              className="flex items-center gap-1.5 font-medium text-gold hover:underline"
             >
-              {link.label}
+              <Building2 className="h-4 w-4" />
+              For business
             </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href="/cart"
-            aria-label="Cart"
-            className="relative rounded-full p-2 text-gray-700 hover:bg-gray-100"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.8}
-              stroke="currentColor"
-              className="h-6 w-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
-              />
-            </svg>
-            {cartCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
-                {cartCount}
-              </span>
-            )}
-          </Link>
-
-          <button
-            type="button"
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-            className="rounded-md p-2 text-gray-700 hover:bg-gray-100 md:hidden"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.8}
-              stroke="currentColor"
-              className="h-6 w-6"
-            >
-              {open ? (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-              )}
-            </svg>
-          </button>
+            <Link href="/track-order" className="hover:underline">
+              Track order
+            </Link>
+            <Link href="/help" className="hover:underline">
+              Help
+            </Link>
+          </nav>
         </div>
       </div>
 
-      {open && (
-        <nav className="border-t border-gray-200 px-4 py-2 md:hidden">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="block py-2 text-sm font-medium text-gray-700 hover:text-blue-600"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      )}
+      {/* Main row */}
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-4 md:flex-nowrap md:gap-8">
+        <Link href="/" className="flex shrink-0 items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand/40 text-2xl font-bold text-brand">
+            金
+          </span>
+          <span className="text-xl font-bold tracking-tight sm:text-2xl">
+            Chuan Hong Seng
+          </span>
+        </Link>
+
+        <form
+          action="/search"
+          role="search"
+          className="order-last w-full md:order-none md:flex-1"
+        >
+          <label className="flex items-center gap-3 rounded-xl border border-cream-border bg-cream px-4 py-3 focus-within:border-brand">
+            <Search className="h-5 w-5 shrink-0 text-brand" />
+            <input
+              type="search"
+              name="q"
+              placeholder="Search products and brands"
+              className="w-full bg-transparent text-base outline-none placeholder:text-gray-500"
+            />
+          </label>
+        </form>
+
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
+          <Link
+            href="/account"
+            aria-label="Account"
+            className="rounded-full p-2 hover:bg-cream"
+          >
+            <User className="h-6 w-6" />
+          </Link>
+          <Link
+            href="/wishlist"
+            aria-label="Wishlist"
+            className="rounded-full p-2 hover:bg-cream"
+          >
+            <Heart className="h-6 w-6" />
+          </Link>
+          <Link
+            href="/cart"
+            aria-label={`Cart, ${cartCount} items`}
+            className="relative flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-dark"
+          >
+            <ShoppingCart className="h-6 w-6" />
+            <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-white bg-gray-500 px-1 text-xs font-semibold">
+              {cartCount}
+            </span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Nav row */}
+      <nav className="mx-auto flex max-w-7xl items-center gap-4 px-4 pb-3 sm:gap-8">
+        <Dropdown
+          label="All categories"
+          items={categories}
+          basePath="/categories"
+          variant="primary"
+        />
+        <Dropdown
+          label="Brands"
+          items={brands}
+          basePath="/brands"
+          variant="plain"
+        />
+        <div className="flex items-center gap-6 overflow-x-auto whitespace-nowrap sm:gap-10">
+          <Link href="/todays-special" className="font-medium hover:text-brand">
+            Today&apos;s special
+          </Link>
+          <Link
+            href="/flash-sale"
+            className="flex items-center gap-2 font-semibold text-sale hover:underline"
+          >
+            <span className="h-2 w-2 rounded-full bg-sale" />
+            Flash sale
+          </Link>
+          <Link href="/new-arrivals" className="font-medium hover:text-brand">
+            New arrivals
+          </Link>
+        </div>
+      </nav>
     </header>
   );
 }
